@@ -1,6 +1,6 @@
 import { DollarSign, Wallet, ClipboardCheck, TrendingDown, Tag, AlertCircle } from "lucide-react"
 import { getFinanceSummary, getRevenueSeries, getRevenueByClass, getPaymentStatusCounts } from "@/app/actions/finance"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { StatCard } from "@/components/shared/stat-card"
 import { FinanceCharts } from "@/components/admin/finance-charts"
 import { ReportsTabs } from "@/components/admin/reports-tabs"
 
@@ -12,15 +12,6 @@ export default async function ReportsPage() {
     getPaymentStatusCounts(),
   ])
 
-  const cards = [
-    { label: "Revenue Today", value: summary.revenueToday, icon: DollarSign },
-    { label: "Revenue This Month", value: summary.revenueThisMonth, icon: Wallet },
-    { label: "Outstanding", value: summary.outstanding, icon: AlertCircle },
-    { label: "Pending Verifications", value: summary.pendingVerifications, icon: ClipboardCheck, isCount: true },
-    { label: "Discounts This Month", value: summary.discountsThisMonth, icon: Tag },
-    { label: "Late Fees This Month", value: summary.lateFeesThisMonth, icon: TrendingDown },
-  ]
-
   return (
     <div className="flex flex-col gap-6">
       <div>
@@ -29,17 +20,17 @@ export default async function ReportsPage() {
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
-        {cards.map((c) => (
-          <Card key={c.label}>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-0">
-              <CardTitle className="text-muted-foreground text-xs font-normal">{c.label}</CardTitle>
-              <c.icon className="text-muted-foreground size-4" />
-            </CardHeader>
-            <CardContent className="text-lg font-semibold">
-              {c.isCount ? c.value : `Rs. ${c.value.toLocaleString()}`}
-            </CardContent>
-          </Card>
-        ))}
+        <StatCard label="Revenue Today" value={`Rs. ${summary.revenueToday.toLocaleString()}`} icon={DollarSign} tone="mint" />
+        <StatCard label="Revenue This Month" value={`Rs. ${summary.revenueThisMonth.toLocaleString()}`} icon={Wallet} tone="sky" />
+        <StatCard label="Outstanding" value={`Rs. ${summary.outstanding.toLocaleString()}`} icon={AlertCircle} tone="coral" />
+        <StatCard
+          label="Pending Verifications"
+          value={summary.pendingVerifications}
+          icon={ClipboardCheck}
+          tone="tangerine"
+        />
+        <StatCard label="Discounts This Month" value={`Rs. ${summary.discountsThisMonth.toLocaleString()}`} icon={Tag} tone="grape" />
+        <StatCard label="Late Fees This Month" value={`Rs. ${summary.lateFeesThisMonth.toLocaleString()}`} icon={TrendingDown} tone="coral" />
       </div>
 
       <FinanceCharts revenueSeries={revenueSeries} revenueByClass={revenueByClass} statusCounts={statusCounts} />

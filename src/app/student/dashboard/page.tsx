@@ -1,8 +1,9 @@
 import Link from "next/link"
-import { GraduationCap, Megaphone, Wallet } from "lucide-react"
+import { GraduationCap, Megaphone, Receipt, Wallet } from "lucide-react"
 import { listMyVouchers } from "@/app/actions/payments"
 import { getMyExams } from "@/app/actions/academics"
 import { listMyAnnouncements } from "@/app/actions/announcements"
+import { StatCard } from "@/components/shared/stat-card"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -27,27 +28,14 @@ export default async function StudentDashboardPage() {
       </div>
 
       <div className="grid gap-4 sm:grid-cols-3">
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-0">
-            <CardTitle className="text-muted-foreground text-sm font-normal">Outstanding Balance</CardTitle>
-            <Wallet className="text-muted-foreground size-4" />
-          </CardHeader>
-          <CardContent className="text-2xl font-semibold">Rs. {outstanding.toLocaleString()}</CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-0">
-            <CardTitle className="text-muted-foreground text-sm font-normal">Total Vouchers</CardTitle>
-            <Wallet className="text-muted-foreground size-4" />
-          </CardHeader>
-          <CardContent className="text-2xl font-semibold">{vouchers.length}</CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-0">
-            <CardTitle className="text-muted-foreground text-sm font-normal">Exam Results</CardTitle>
-            <GraduationCap className="text-muted-foreground size-4" />
-          </CardHeader>
-          <CardContent className="text-2xl font-semibold">{exams.length}</CardContent>
-        </Card>
+        <StatCard
+          label="Outstanding Balance"
+          value={`Rs. ${outstanding.toLocaleString()}`}
+          icon={Wallet}
+          tone={outstanding > 0 ? "coral" : "mint"}
+        />
+        <StatCard label="Total Vouchers" value={vouchers.length} icon={Receipt} tone="sky" />
+        <StatCard label="Exam Results" value={exams.length} icon={GraduationCap} tone="grape" />
       </div>
 
       <Card>

@@ -1,8 +1,9 @@
 import Link from "next/link"
-import { ClipboardList, Megaphone, Users } from "lucide-react"
+import { ClipboardList, Megaphone, School, Users } from "lucide-react"
 import { getMyClasses } from "@/app/actions/teachers"
 import { getExamsForTeacher } from "@/app/actions/academics"
 import { listMyAnnouncements } from "@/app/actions/announcements"
+import { StatCard } from "@/components/shared/stat-card"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -25,27 +26,9 @@ export default async function TeacherDashboardPage() {
       </div>
 
       <div className="grid gap-4 sm:grid-cols-3">
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-0">
-            <CardTitle className="text-muted-foreground text-sm font-normal">My Students</CardTitle>
-            <Users className="text-muted-foreground size-4" />
-          </CardHeader>
-          <CardContent className="text-2xl font-semibold">{studentCount}</CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-0">
-            <CardTitle className="text-muted-foreground text-sm font-normal">Exams to Grade</CardTitle>
-            <ClipboardList className="text-muted-foreground size-4" />
-          </CardHeader>
-          <CardContent className="text-2xl font-semibold">{exams.length}</CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-0">
-            <CardTitle className="text-muted-foreground text-sm font-normal">Assigned Classes</CardTitle>
-            <Users className="text-muted-foreground size-4" />
-          </CardHeader>
-          <CardContent className="text-2xl font-semibold">{rosters.length}</CardContent>
-        </Card>
+        <StatCard label="My Students" value={studentCount} icon={Users} tone="grape" />
+        <StatCard label="Exams to Grade" value={exams.length} icon={ClipboardList} tone="tangerine" />
+        <StatCard label="Assigned Classes" value={rosters.length} icon={School} tone="sky" />
       </div>
 
       <Card>
